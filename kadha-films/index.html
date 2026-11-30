@@ -138,10 +138,11 @@ section { padding-block: clamp(64px, 9vw, 120px); }
 }
 .filters button:hover { border-color: var(--ink); }
 .filters button[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
-.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(28px, 3vw, 44px) clamp(14px, 2vw, 28px); }
+.grid { --g: clamp(14px, 2vw, 28px); --cols: 3; container-type: inline-size; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: clamp(28px, 3vw, 44px) var(--g); }
+.card.wide, .card.wide-lg { grid-column: span 2; }
 .card { display: block; text-align: left; width: 100%; }
 .card[hidden] { display: none !important; }
-.card .frame { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: var(--ink); }
+.card .frame { position: relative; height: calc((100cqw - (var(--cols) - 1) * var(--g)) / var(--cols) * 1.25); max-width: 100%; overflow: hidden; background: var(--ink); }
 .card img { width: 100%; height: 100%; object-fit: cover; transition: transform .9s cubic-bezier(.2,.7,.2,1), filter .5s; }
 .card:hover img { transform: scale(1.04); filter: brightness(.7); }
 .card .view {
@@ -235,7 +236,8 @@ dialog::backdrop { background: rgba(0,0,0,.9); }
 
 /* ---------- RESPONSIVE ---------- */
 @media (max-width: 960px) {
-  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid { --cols: 2; }
+  .card.wide-lg { grid-column: auto; }
   .feature-lede, .contact { grid-template-columns: minmax(0, 1fr); }
   .strip { grid-template-columns: minmax(0, 1fr); }
   .services { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -250,7 +252,8 @@ dialog::backdrop { background: rgba(0,0,0,.9); }
   .menu-btn { display: block; }
   .hero-copy { grid-template-columns: minmax(0, 1fr); }
   .hero-side { align-items: flex-start; }
-  .grid { grid-template-columns: minmax(0, 1fr); }
+  .grid { --cols: 1; }
+  .card.wide, .card.wide-lg { grid-column: auto; }
   .services { grid-template-columns: minmax(0, 1fr); }
   .services div, .services div + div { padding-left: 0; border-right: 0; border-top: 1px solid var(--line); }
   .services div:first-child { border-top: 0; }
@@ -310,8 +313,8 @@ dialog::backdrop { background: rgba(0,0,0,.9); }
 
   <div class="ticker" aria-hidden="true">
     <div class="ticker-track">
-      <span>Terminal 3</span><span>Second Skin</span><span>Green Machine</span><span>Rubber Roads</span><span>Number Eleven</span><span>Hunter</span>
-      <span>Terminal 3</span><span>Second Skin</span><span>Green Machine</span><span>Rubber Roads</span><span>Number Eleven</span><span>Hunter</span>
+      <span>Terminal 3</span><span>Slow Pour</span><span>Second Skin</span><span>Green Machine</span><span>Rubber Roads</span><span>Number Eleven</span><span>Hunter</span>
+      <span>Terminal 3</span><span>Slow Pour</span><span>Second Skin</span><span>Green Machine</span><span>Rubber Roads</span><span>Number Eleven</span><span>Hunter</span>
     </div>
   </div>
 
@@ -329,10 +332,10 @@ dialog::backdrop { background: rgba(0,0,0,.9); }
     </div>
 
     <div class="grid" id="grid">
-      <button class="card" data-project="terminal-3" data-cats="film auto">
-        <div class="frame"><img src="images/terminal3-walk.jpg" alt="" style="object-position: 52% 50%" loading="lazy"><span class="tag mono">Short film</span><span class="view">View project →</span></div>
-        <h3>Terminal 3</h3>
-        <p><span>Original</span><span>2025</span></p>
+      <button class="card wide" data-project="slow-pour" data-cats="commercial">
+        <div class="frame"><img src="images/coffee-barista.jpg" alt="" style="object-position: 50% 40%" loading="lazy"><span class="tag mono">Commercial</span><span class="view">View project →</span></div>
+        <h3>Slow Pour</h3>
+        <p><span>Speciality coffee pop-up</span><span>2025</span></p>
       </button>
       <button class="card" data-project="second-skin" data-cats="commercial auto">
         <div class="frame"><img src="images/dwraps-crew.jpg" alt="" style="object-position: 72% 50%" loading="lazy"><span class="tag mono">Commercial</span><span class="view">View project →</span></div>
@@ -347,7 +350,7 @@ dialog::backdrop { background: rgba(0,0,0,.9); }
       <button class="card" data-project="rubber-roads" data-cats="commercial sport">
         <div class="frame"><img src="images/cyclology.jpg" alt="" style="object-position: 50% 60%" loading="lazy"><span class="tag mono">Commercial</span><span class="view">View project →</span></div>
         <h3>Rubber Roads</h3>
-        <p><span>Cyclology</span><span>2025</span></p>
+        <p><span>Cyclologist</span><span>2025</span></p>
       </button>
       <button class="card" data-project="number-eleven" data-cats="sport">
         <div class="frame"><img src="images/eagles-football.jpg" alt="" style="object-position: 50% 40%" loading="lazy"><span class="tag mono">Sport</span><span class="view">View project →</span></div>
@@ -358,6 +361,11 @@ dialog::backdrop { background: rgba(0,0,0,.9); }
         <div class="frame"><img src="images/hunter-350.jpg" alt="" style="object-position: 40% 60%" loading="lazy"><span class="tag mono">Commercial</span><span class="view">View project →</span></div>
         <h3>Hunter</h3>
         <p><span>DWRAPS</span><span>2025</span></p>
+      </button>
+      <button class="card wide-lg" data-project="terminal-3" data-cats="film auto">
+        <div class="frame"><img src="images/terminal3-walk.jpg" alt="" style="object-position: 52% 50%" loading="lazy"><span class="tag mono">Short film</span><span class="view">View project →</span></div>
+        <h3>Terminal 3</h3>
+        <p><span>Original</span><span>2025</span></p>
       </button>
     </div>
   </section>
@@ -394,8 +402,12 @@ dialog::backdrop { background: rgba(0,0,0,.9); }
     </div>
     <div class="rail" tabindex="0" aria-label="Vertical frames, scroll sideways">
       <figure><div class="tall"><img src="images/mini-leaves.jpg" alt="A matte green Mini seen through leaves" loading="lazy"></div><figcaption class="mono"><span>Green Machine</span><span>9:16</span></figcaption></figure>
+      <figure><div class="tall"><img src="images/cyclist-pack.jpg" alt="A pack of riders in Cyclologist kit at speed" loading="lazy"></div><figcaption class="mono"><span>Rubber Roads</span><span>9:16</span></figcaption></figure>
+      <figure><div class="tall"><img src="images/dwraps-vertical.jpg" alt="Three stacked frames from the DWRAPS film" loading="lazy"></div><figcaption class="mono"><span>Second Skin</span><span>9:16</span></figcaption></figure>
       <figure><div class="tall"><img src="images/eagles-football.jpg" alt="A footballer in a green Eagles Club jersey with the ball" loading="lazy"></div><figcaption class="mono"><span>Number Eleven</span><span>9:16</span></figcaption></figure>
       <figure><div class="tall"><img src="images/cyclology.jpg" alt="Three cyclists stopped on a road through a rubber plantation" loading="lazy"></div><figcaption class="mono"><span>Rubber Roads</span><span>9:16</span></figcaption></figure>
+      <figure><div class="tall"><img src="images/cyclist-portrait.jpg" alt="A rider in a navy Cyclologist jersey resting on his bike" loading="lazy"></div><figcaption class="mono"><span>Rubber Roads</span><span>9:16</span></figcaption></figure>
+      <figure><div class="tall"><img src="images/cyclist-detail.jpg" alt="Close-up of Cyclologist bib shorts, socks and shoes" loading="lazy"></div><figcaption class="mono"><span>Rubber Roads</span><span>9:16</span></figcaption></figure>
       <figure><div class="tall"><img src="images/hunter-350.jpg" alt="A black Royal Enfield Hunter 350 in a white showroom" loading="lazy"></div><figcaption class="mono"><span>Hunter</span><span>9:16</span></figcaption></figure>
       <figure><div class="tall"><img src="images/mini-green.jpg" alt="A matte green Mini parked under trees" loading="lazy"></div><figcaption class="mono"><span>Green Machine</span><span>9:16</span></figcaption></figure>
     </div>
@@ -413,7 +425,7 @@ dialog::backdrop { background: rgba(0,0,0,.9); }
     </div>
     <div class="clients">
       <span class="mono">Made with</span>
-      <span>DWRAPS</span><span>Cyclology</span><span>Eagles Club</span><span>Badhar Bake</span><span>Terminal 3</span>
+      <span>DWRAPS</span><span>Cyclologist</span><span>Eagles Club</span><span>Badhar Bake</span><span>Terminal 3</span>
     </div>
   </section>
 </main>
@@ -472,12 +484,15 @@ dialog::backdrop { background: rgba(0,0,0,.9); }
     "green-machine": { title: "Green Machine", meta: "Automotive · 2025",
       text: "A matte green Mini, shaded by mango trees. A slow, quiet portrait of a car and the person who keeps it.",
       stills: [["mini-green", "A matte green Mini under trees"], ["mini-leaves", "The Mini framed through leaves"]] },
-    "rubber-roads": { title: "Rubber Roads", meta: "Commercial · Cyclology · 2025",
-      text: "Morning rides through the rubber plantations for Cyclology's new kit.",
-      stills: [["cyclology", "Three cyclists in Cyclology jerseys on a plantation road"]] },
+    "rubber-roads": { title: "Rubber Roads", meta: "Commercial · Cyclologist · 2025",
+      text: "Morning rides through the rubber plantations for Cyclologist's new kit.",
+      stills: [["cyclology", "Three cyclists in Cyclologist jerseys on a plantation road"], ["cyclist-pack", "A pack of riders in Cyclologist kit at speed"], ["cyclist-portrait", "A rider in a navy Cyclologist jersey resting on his bike"], ["cyclist-detail", "Close-up of Cyclologist bib shorts and socks"]] },
     "number-eleven": { title: "Number Eleven", meta: "Sport · Eagles Club · 2025",
       text: "A matchday film for Eagles Club, sponsored by Badhar Bake. Grass, sweat and a worn-out ball.",
       stills: [["eagles-football", "A footballer controls the ball"]] },
+    "slow-pour": { title: "Slow Pour", meta: "Commercial · Speciality coffee · 2025",
+      text: "A weekend coffee pop-up under paper bunting: regulars, families and the barista who knows everyone's order. Graded warm, like an old print.",
+      stills: [["coffee-barista", "A smiling barista behind a speciality coffee stall"], ["coffee-crowd", "A father holding his son at the coffee stall"]] },
     "hunter": { title: "Hunter", meta: "Commercial · DWRAPS · 2025",
       text: "A Royal Enfield Hunter 350 after its DWRAPS treatment, shot in the studio before handover.",
       stills: [["hunter-350", "A black Hunter 350 in the showroom"]] }
