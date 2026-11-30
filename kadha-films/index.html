@@ -122,23 +122,6 @@ body::after {
 .ticker-track span::after { content: "✱"; color: var(--sodium); margin: 0 28px; font-size: 18px; vertical-align: middle; }
 @keyframes scroll { to { transform: translateX(-50%); } }
 
-/* ---------- REEL ---------- */
-.reel { background: var(--ink); color: var(--white); }
-.reel-inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 380px); gap: clamp(32px, 6vw, 96px); align-items: center; }
-.reel h2 { margin: 0 0 20px; font-family: var(--display); font-weight: 900; font-stretch: 62%; font-size: clamp(72px, 13vw, 200px); line-height: .8; text-transform: uppercase; letter-spacing: -.015em; }
-.reel p { margin: 0 0 28px; max-width: 40ch; font-size: clamp(18px, 1.6vw, 22px); color: rgba(255,255,255,.8); }
-.reel .btn:hover { background: var(--white); color: var(--ink); }
-.player { position: relative; width: 100%; max-width: 100%; aspect-ratio: 9 / 16; background: #000; overflow: hidden; }
-.player.live { aspect-ratio: auto; height: min(760px, 170vw); background: var(--white); }
-.player img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s, filter .5s; }
-.player:hover img { transform: scale(1.03); filter: brightness(.75); }
-.player iframe { width: 100%; height: 100%; border: 0; display: block; }
-.play { position: absolute; inset: 0; display: grid; place-items: center; color: var(--white); }
-.play i { width: 84px; height: 84px; border-radius: 50%; border: 1px solid rgba(255,255,255,.7); display: grid; place-items: center; background: rgba(0,0,0,.3); backdrop-filter: blur(6px); transition: background .25s, color .25s; }
-.play i::before { content: ""; border-left: 20px solid currentColor; border-top: 12px solid transparent; border-bottom: 12px solid transparent; margin-left: 6px; }
-.player:hover .play i { background: var(--white); color: var(--ink); }
-.play .mono { position: absolute; left: 16px; bottom: 16px; }
-
 /* ---------- SECTION HEAD ---------- */
 section { padding-block: clamp(64px, 9vw, 120px); }
 .head { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; margin-bottom: 36px; border-bottom: 1px solid var(--ink); padding-bottom: 14px; }
@@ -263,7 +246,6 @@ dialog::backdrop { background: rgba(0,0,0,.9); }
   .services div:nth-child(4) { border-top: 1px solid var(--line); }
 }
 @media (max-width: 640px) {
-  .reel-inner { grid-template-columns: minmax(0, 1fr); }
   .nav ul { display: none; }
   .nav.open ul { display: flex; flex-direction: column; position: fixed; top: 64px; right: var(--gutter-r); gap: 14px; text-align: right; }
   .nav.open ul a { font-size: 22px; }
@@ -291,7 +273,6 @@ dialog::backdrop { background: rgba(0,0,0,.9); }
 <nav class="nav wrap" id="nav" aria-label="Main">
   <a href="#top" class="logo" aria-label="Kadha Films home">Kadha <small>Films</small></a>
   <ul>
-    <li><a href="#reel">Reel</a></li>
     <li><a href="#work">Work</a></li>
     <li><a href="#terminal-3">Featured</a></li>
     <li><a href="#vertical">Vertical</a></li>
@@ -336,22 +317,6 @@ dialog::backdrop { background: rgba(0,0,0,.9); }
       <span>Terminal 3</span><span>Slow Pour</span><span>Second Skin</span><span>Green Machine</span><span>Rubber Roads</span><span>Number Eleven</span><span>Hunter</span>
     </div>
   </div>
-
-  <!-- REEL -->
-  <section id="reel" class="reel">
-    <div class="wrap reel-inner">
-      <div>
-        <div class="mono" style="color:var(--mute); margin-bottom:18px">Latest · Instagram reel</div>
-        <h2>Reel</h2>
-        <p>Our latest cut, made for the phone. Press play to watch it here, or open it on Instagram.</p>
-        <a class="btn" href="https://www.instagram.com/reel/DgU7NNixq9Y/" target="_blank" rel="noopener">Watch on Instagram <span aria-hidden="true">↗</span></a>
-      </div>
-      <a class="player" id="player" data-embed="1" href="https://www.instagram.com/reel/DgU7NNixq9Y/" target="_blank" rel="noopener" aria-label="Play the Kadha Films reel">
-        <img src="images/cyclist-pack.jpg" alt="" loading="lazy">
-        <span class="play"><i aria-hidden="true"></i><span class="mono">@kadhafilms · 9:16</span></span>
-      </a>
-    </div>
-  </section>
 
   <!-- WORK GRID -->
   <section id="work" class="wrap">
@@ -575,16 +540,6 @@ dialog::backdrop { background: rgba(0,0,0,.9); }
   }
   bars[0].classList.add("on");
   if (!reduce) timer = setTimeout(function () { go(1); }, 6000);
-
-  /* Reel: load the Instagram player in place where embeds are allowed */
-  var player = document.getElementById("player");
-  if (player.dataset.embed === "1") {
-    player.addEventListener("click", function (e) {
-      e.preventDefault();
-      player.classList.add("live");
-      player.innerHTML = '<iframe src="https://www.instagram.com/reel/DgU7NNixq9Y/embed/" title="Kadha Films reel on Instagram" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen scrolling="no"></iframe>';
-    });
-  }
 
   /* Filters */
   var cards = document.querySelectorAll(".card");
