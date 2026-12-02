@@ -316,7 +316,6 @@ footer{background:var(--bg-3);border-top:1px solid var(--rule);padding-top:clamp
 .fcols li a{color:var(--muted);transition:color .25s;overflow-wrap:anywhere}
 .fcols li a:hover{color:var(--yellow)}
 .fcols .lbl{color:var(--faint);margin-bottom:20px;display:block}
-.fword{width:min(100%,900px);margin:0 auto 40px;opacity:.9}
 .fbot{border-top:1px solid var(--rule);padding-top:22px;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;color:var(--faint)}
 
 /* ---------- reveals ---------- */
