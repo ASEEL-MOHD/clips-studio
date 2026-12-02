@@ -319,10 +319,12 @@ footer{background:var(--bg-3);border-top:1px solid var(--rule);padding-top:clamp
 .fbot{border-top:1px solid var(--rule);padding-top:22px;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;color:var(--faint)}
 
 /* ---------- reveals ---------- */
-.rv,.rv-hero{opacity:0;translate:0 26px;transition:opacity .9s var(--ease),translate .9s var(--ease)}
-.rv.in,.rv-hero.in{opacity:1;translate:0 0}
+/* hidden only once JS has confirmed it can reveal them (html.reveal-on);
+   without JS, or if reveals never fire, content simply shows */
+html.reveal-on .rv,html.reveal-on .rv-hero{opacity:0;translate:0 26px;transition:opacity .9s var(--ease),translate .9s var(--ease)}
+html.reveal-on .rv.in,html.reveal-on .rv-hero.in{opacity:1;translate:0 0}
 .d1{transition-delay:.09s}.d2{transition-delay:.18s}.d3{transition-delay:.27s}
 @media(prefers-reduced-motion:reduce){
   *{animation:none!important;transition-duration:.01ms!important}
-  .rv,.rv-hero{opacity:1;translate:none}
+  html.reveal-on .rv,html.reveal-on .rv-hero{opacity:1;translate:none}
 }

@@ -18,6 +18,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Titan+One&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
+<script>
+/* turn on reveal animations before first paint; if anything stops them firing, show all content after 2.5s */
+document.documentElement.classList.add('reveal-on');
+setTimeout(function(){document.querySelectorAll('.rv,.rv-hero').forEach(function(n){n.classList.add('in')})},2500);
+</script>
 </head>
 <body>
 <header id="siteHeader">
