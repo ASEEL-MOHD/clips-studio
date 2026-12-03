@@ -132,7 +132,7 @@ html.menu-open .mobile-menu{display:flex}
 .hero-art{position:relative;justify-self:center;width:100%;max-width:520px;aspect-ratio:1/1;display:grid;place-items:center}
 .hero-art::before{content:'';position:absolute;inset:6%;border-radius:50%;
   background:radial-gradient(circle at 50% 50%,rgba(248,42,29,.34),rgba(248,42,29,.1) 45%,transparent 70%)}
-.hero-art img{position:relative;z-index:1;width:auto;height:78%;border-radius:10px;box-shadow:0 30px 60px rgba(0,0,0,.55)}
+.hero-art img{position:relative;z-index:1;width:63%;height:auto;max-width:100%;border-radius:10px;box-shadow:0 30px 60px rgba(0,0,0,.55)}
 .hero-tag{position:absolute;z-index:2;left:-2%;bottom:8%;background:rgba(36,18,14,.9);backdrop-filter:blur(8px);
   border:1px solid var(--rule);padding:14px 18px;border-radius:12px;color:var(--yellow);line-height:1.5}
 .hero-tag i{font-style:normal;font-family:var(--sans);font-size:15px;font-weight:500;display:block;color:var(--ink);text-transform:none;letter-spacing:0;margin-top:2px}
