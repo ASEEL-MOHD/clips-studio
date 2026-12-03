@@ -22,7 +22,12 @@
 
   /* live IST clock */
   document.querySelectorAll('.js-clock').forEach(function(el){
-    function tick(){ el.textContent = new Date().toLocaleTimeString('en-GB',{timeZone:'Asia/Kolkata',hour12:false}); }
+    /* IST is a fixed UTC+5:30, so compute it directly: some viewers can't format time zones */
+    function pad(x){ return (x < 10 ? '0' : '') + x; }
+    function tick(){
+      var d = new Date(Date.now() + 330 * 60000);
+      el.textContent = pad(d.getUTCHours()) + ':' + pad(d.getUTCMinutes()) + ':' + pad(d.getUTCSeconds());
+    }
     tick(); setInterval(tick, 1000);
   });
 
