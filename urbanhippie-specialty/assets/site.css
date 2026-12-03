@@ -309,7 +309,7 @@ footer{background:var(--bg-3);border-top:1px solid var(--rule);padding-top:clamp
 .fcols{display:grid;grid-template-columns:2fr 1fr 1fr;gap:clamp(30px,5vw,70px);padding-bottom:56px}
 @media(max-width:760px){.fcols{grid-template-columns:1fr 1fr}.fcols>div:first-child{grid-column:1/-1}}
 @media(max-width:520px){.fcols{grid-template-columns:1fr}}
-.flogo{width:clamp(160px,18vw,210px);margin-bottom:28px}
+.flogo{width:clamp(120px,12vw,150px);margin-bottom:28px;border-radius:6px}
 .fcols h3{font-size:clamp(1.8rem,3.4vw,2.8rem);max-width:13ch;margin-bottom:28px}
 .fcols ul{list-style:none;display:grid;gap:11px}
 .fcols li a{color:var(--muted);transition:color .25s;overflow-wrap:anywhere}
