@@ -238,6 +238,13 @@ html.menu-open .mobile-menu{display:flex}
 .tags .tag-link:hover i{translate:3px 0}
 .backlink{display:inline-block;color:var(--yellow);margin-bottom:4px}
 .backlink:hover{color:var(--ink)}
+.nextskill{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 16px;margin-top:clamp(48px,6vw,72px);padding:clamp(22px,3vw,30px);
+  border:1px solid var(--rule);border-radius:var(--radius);background:var(--card);transition:border-color .3s}
+.nextskill .mono{color:var(--faint);grid-column:1}
+.nextskill b{font-family:var(--display);font-weight:400;font-size:clamp(1.4rem,2.6vw,2rem);color:var(--ink);grid-column:1}
+.nextskill i{font-style:normal;grid-column:2;grid-row:1/3;font-size:1.6rem;color:var(--yellow);transition:translate .3s}
+.nextskill:hover{border-color:var(--yellow)}
+.nextskill:hover i{translate:6px 0}
 @media(max-width:640px){.tagblock{grid-template-columns:1fr;gap:10px}}
 
 .story h2{font-size:clamp(1.9rem,3.8vw,3.2rem);margin-bottom:20px}
