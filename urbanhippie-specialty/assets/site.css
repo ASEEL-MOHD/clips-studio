@@ -232,6 +232,12 @@ html.menu-open .mobile-menu{display:flex}
 .tags{display:flex;flex-wrap:wrap;gap:8px}
 .tags span{border:1px solid var(--rule);border-radius:999px;padding:7px 15px;font-size:14.5px;transition:border-color .25s,color .25s}
 .tags span:hover{border-color:var(--yellow);color:var(--yellow)}
+.tags .tag-link{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--yellow);color:var(--yellow);border-radius:999px;padding:7px 15px;font-size:14.5px;transition:background .25s,color .25s}
+.tags .tag-link i{font-style:normal;transition:translate .25s}
+.tags .tag-link:hover{background:var(--yellow);color:var(--dark)}
+.tags .tag-link:hover i{translate:3px 0}
+.backlink{display:inline-block;color:var(--yellow);margin-bottom:4px}
+.backlink:hover{color:var(--ink)}
 @media(max-width:640px){.tagblock{grid-template-columns:1fr;gap:10px}}
 
 .story h2{font-size:clamp(1.9rem,3.8vw,3.2rem);margin-bottom:20px}
